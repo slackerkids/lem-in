@@ -1,3 +1,7 @@
+# Lem-in 
+
+## Proposed Structure 
+```
 lem-in/
 ├── cmd/
 │   └── lem-in/
@@ -26,7 +30,7 @@ lem-in/
 │   ├── simulator/
 │   │   └── simulate.go      // turn-by-turn movement generation
 │   │
-│   └── ioout/
+│   └── input/
 │       └── printer.go       // raw input + moves formatting/output
 │
 ├── pkg/
@@ -34,3 +38,4 @@ lem-in/
 │       └── invalid.go       // ERROR: invalid data format...
 │
 └── README.md
+```

@@ -1,14 +1,14 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"os"
+
+	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/app"
 )
 
 func main() {
-	if err := internal.run(os.Args); err != nil {
-		fmt.Println(err.Error())
-		os.Exit(1)
+	if err := app.Run(os.Args); err != nil {
+		log.Fatal(err)
 	}
-
 }
