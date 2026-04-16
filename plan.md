@@ -2,11 +2,12 @@
 
 This document created for project planning purposes. Check project description in [Readme](README.md)
 
-## Phase 1 
+## Phase 1
 
 ### Input Parsing
 
 #### We have a parts in the input that we need to get
+
 1. Number of ants
 2. Start marker (##start)
 3. Room Number, Coordinate X, Coordinate Y (1 23 3)
@@ -17,12 +18,13 @@ This document created for project planning purposes. Check project description i
 ### Input Validation
 
 #### Notes from Instruction
+
 - Some will have rooms that link to themselves, sending your path-search spinning in circles.
 - Some will have too many/too few ants, no ##start or ##end
 - Duplicated rooms, links to unknown rooms
 - Rooms with invalid coordinates and a variety of other invalid or poorly-formatted input.
 
-*Specific error message's **example: ERROR: invalid data format, invalid number of Ants or ERROR: invalid data format, no start room found**.*
+_Specific error message's **example: ERROR: invalid data format, invalid number of Ants or ERROR: invalid data format, no start room found**._
 
 ## Phase 2
 
@@ -30,16 +32,16 @@ This document created for project planning purposes. Check project description i
 
 ### Exclude any paths without path to finish
 
-## Phase 3 
+## Phase 3
 
 ### Calculate how many ants should go into valid shortest path
 
 ### Make an output with result
 
-
 ## Proposed Structure's
 
 ### Adam
+
 ```
 lem-in/
 ├── cmd/
@@ -78,3 +80,11 @@ lem-in/
 │
 └── README.md
 ```
+
+## Useful links
+
+[Lem in by Eviber](https://github.com/Eviber/lem-in)
+
+[example room's](https://01.tomorrow-school.ai/git/root/public/src/branch/master/subjects/lem-in/examples)
+
+[lem-in audit](https://01.tomorrow-school.ai/git/root/public/src/branch/master/subjects/lem-in/audit)
