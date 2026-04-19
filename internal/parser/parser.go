@@ -13,8 +13,9 @@ import (
 
 type Parser struct {
 	input     model.Input
-	startSeen bool
 	sc        *bufio.Scanner
+	startSeen bool
+	endSeen   bool
 }
 
 func NewParser() *Parser {
@@ -44,16 +45,22 @@ func (p *Parser) Parse(filePath string) (*model.Input, error) {
 
 		if line == "##start" {
 			if err := p.handleStart(); err != nil {
-				return nil, fmt.Errorf("handling start: %w", err)
+				return nil, fmt.Errorf("handling start room: %w", err)
 			}
+			continue
+		}
 
+		if line == "##end" {
+			if err := p.handleEnd(); err != nil {
+				return nil, fmt.Errorf("handling end room: %w", err)
+			}
 			continue
 		}
 
 		fmt.Println(line)
 	}
 
-	fmt.Println(p.input.StartRoom)
+	fmt.Println(p.input.EndRoom)
 
 	return nil, nil
 }
@@ -82,30 +89,59 @@ func (p *Parser) handleStart() error {
 		return errors.New("file ended unexpectedly")
 	}
 
-	startRoomLine := p.sc.Text()
-	startRoomParts := strings.Split(startRoomLine, " ")
-
-	if len(startRoomParts) != 3 {
-		return errors.New("start room malformed")
-	}
-
-	var startRoom model.Room
-	startRoom.Name = startRoomParts[0]
-
-	x, err := strconv.Atoi(startRoomParts[1])
+	line := p.sc.Text()
+	startRoom, err := parseRoom(line)
 	if err != nil {
-		return fmt.Errorf("x atoi conversion: %w", err)
+		return fmt.Errorf("parsing room: %w", err)
 	}
-	startRoom.X = x
-
-	y, err := strconv.Atoi(startRoomParts[2])
-	if err != nil {
-		return fmt.Errorf("y atoi conversion: %w", err)
-	}
-	startRoom.Y = y
 
 	p.input.StartRoom = startRoom
 	p.startSeen = true
 
 	return nil
+}
+
+func (p *Parser) handleEnd() error {
+	if p.endSeen {
+		return errors.New("end marker duplicated")
+	}
+
+	if scanned := p.sc.Scan(); !scanned {
+		return errors.New("file ended unexpectedly")
+	}
+
+	line := p.sc.Text()
+	endRoom, err := parseRoom(line)
+	if err != nil {
+		return fmt.Errorf("parsing room: %w", err)
+	}
+
+	p.input.EndRoom = endRoom
+	p.endSeen = true
+
+	return nil
+}
+
+func parseRoom(line string) (*model.Room, error) {
+	roomParts := strings.Split(line, " ")
+
+	if len(roomParts) != 3 {
+		return nil, errors.New("room malformed")
+	}
+
+	x, err := strconv.Atoi(roomParts[1])
+	if err != nil {
+		return nil, fmt.Errorf("x atoi conversion: %w", err)
+	}
+
+	y, err := strconv.Atoi(roomParts[2])
+	if err != nil {
+		return nil, fmt.Errorf("y atoi conversion: %w", err)
+	}
+
+	return &model.Room{
+		Name: roomParts[0],
+		X:    x,
+		Y:    y,
+	}, nil
 }

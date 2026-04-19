@@ -2,10 +2,10 @@ package model
 
 type Input struct {
 	Ants      int
-	StartRoom Room
+	StartRoom *Room
 	Rooms     []Room
 	Comments  []string
-	EndRoom   Room
+	EndRoom   *Room
 	Links     []Link
 }
 
