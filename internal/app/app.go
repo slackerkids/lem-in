@@ -12,7 +12,8 @@ func Run(args []string) error {
 		return fmt.Errorf("args validation: %w", err)
 	}
 
-	input, err := parser.Parse(args)
+	pr := parser.NewParser()
+	input, err := pr.Parse(args[0])
 	if err != nil {
 		return fmt.Errorf("parsing input: %w", err)
 	}

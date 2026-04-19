@@ -1,18 +1,18 @@
 package model
 
 type Input struct {
-	Ants        int
-	StartMarker string
-	Rooms       []Room
-	Comments    []string
-	EndMarker   string
-	Links       []Link
+	Ants      int
+	StartRoom Room
+	Rooms     []Room
+	Comments  []string
+	EndRoom   Room
+	Links     []Link
 }
 
 type Room struct {
-	Number int
-	X      int
-	Y      int
+	Name string
+	X    int
+	Y    int
 }
 
 type Link struct {
