@@ -40,6 +40,35 @@ _Specific error message's **example: ERROR: invalid data format, invalid number 
 
 ## Proposed Structure's
 
+### Bakhtiyar
+
+```
+❯ tree .
+.
+├── README.md
+├── cmd
+│   └── lem-in
+│       └── main.go             // entrypoint 
+├── go.mod
+├── internal
+│   ├── app
+│   │   └── app.go              // App orchestration
+│   ├── model                   // Domain models
+│   │   └── input.go 
+│   ├── parser                  // Input parsing and turning to domain 
+│   │   └── parser.go
+│   ├── service                 // services for solving
+│   │   ├── pathfinding
+│   │   │   └── bfs.go
+│   │   └── solver
+│   │       └── solver.go
+│   └── validation              // Input validation, links logic check 
+│       └── validation.go
+└── plan.md
+
+11 directories, 10 files
+```
+
 ### Adam
 
 ```

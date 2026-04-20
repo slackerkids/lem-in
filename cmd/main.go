@@ -8,7 +8,9 @@ import (
 )
 
 func main() {
-	if err := app.Run(os.Args); err != nil {
+	args := os.Args[1:]
+
+	if err := app.Run(args); err != nil {
 		log.Fatal(err)
 	}
 }
