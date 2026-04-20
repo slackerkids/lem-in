@@ -11,6 +11,11 @@ import (
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/model"
 )
 
+const (
+	linkPartsLen = 2
+	roomPartsLen = 3
+)
+
 type Parser struct {
 	input     model.Input
 	sc        *bufio.Scanner
@@ -20,7 +25,11 @@ type Parser struct {
 
 func NewParser() *Parser {
 	return &Parser{
-		input:     model.Input{},
+		input: model.Input{
+			Rooms:    make([]model.Room, 0),
+			Comments: make([]string, 0),
+			Links:    make(map[string][]string),
+		},
 		startSeen: false,
 	}
 }
@@ -57,12 +66,26 @@ func (p *Parser) Parse(filePath string) (*model.Input, error) {
 			continue
 		}
 
-		fmt.Println(line)
+		if strings.HasPrefix(line, "#") {
+			p.input.Comments = append(p.input.Comments, line)
+			continue
+		}
+
+		if strings.Contains(line, "-") {
+			if err := p.handleLink(line); err != nil {
+				return nil, fmt.Errorf("handling link: %w", err)
+			}
+			continue
+		}
+
+		room, err := parseRoom(line)
+		if err != nil {
+			return nil, fmt.Errorf("parsing room: %w", err)
+		}
+		p.input.Rooms = append(p.input.Rooms, *room)
 	}
 
-	fmt.Println(p.input.EndRoom)
-
-	return nil, nil
+	return &p.input, nil
 }
 
 func (p *Parser) handleAnts(ants string) error {
@@ -95,7 +118,7 @@ func (p *Parser) handleStart() error {
 		return fmt.Errorf("parsing room: %w", err)
 	}
 
-	p.input.StartRoom = startRoom
+	p.input.StartRoom = *startRoom
 	p.startSeen = true
 
 	return nil
@@ -116,8 +139,26 @@ func (p *Parser) handleEnd() error {
 		return fmt.Errorf("parsing room: %w", err)
 	}
 
-	p.input.EndRoom = endRoom
+	p.input.EndRoom = *endRoom
 	p.endSeen = true
+
+	return nil
+}
+
+func (p *Parser) handleLink(line string) error {
+	parts := strings.Split(line, "-")
+
+	if len(parts) != linkPartsLen {
+		return errors.New("link malformed")
+	}
+
+	if parts[0] == parts[1] {
+		return errors.New("self link not allowed")
+	}
+
+	// Bi-directional room links
+	p.input.Links[parts[0]] = append(p.input.Links[parts[0]], parts[1])
+	p.input.Links[parts[1]] = append(p.input.Links[parts[1]], parts[0])
 
 	return nil
 }
@@ -125,7 +166,7 @@ func (p *Parser) handleEnd() error {
 func parseRoom(line string) (*model.Room, error) {
 	roomParts := strings.Split(line, " ")
 
-	if len(roomParts) != 3 {
+	if len(roomParts) != roomPartsLen {
 		return nil, errors.New("room malformed")
 	}
 

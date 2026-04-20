@@ -2,20 +2,15 @@ package model
 
 type Input struct {
 	Ants      int
-	StartRoom *Room
+	StartRoom Room
 	Rooms     []Room
 	Comments  []string
-	EndRoom   *Room
-	Links     []Link
+	EndRoom   Room
+	Links     map[string][]string
 }
 
 type Room struct {
 	Name string
 	X    int
 	Y    int
-}
-
-type Link struct {
-	Previous *Room
-	Next     *Room
 }
