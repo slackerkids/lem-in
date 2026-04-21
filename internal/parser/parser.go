@@ -71,9 +71,7 @@ func (p *Parser) Parse(filePath string) (*model.Input, error) {
 		}
 
 		if strings.HasPrefix(line, "#") {
-			fmt.Println(line)
 			p.input.Comments = append(p.input.Comments, line)
-			fmt.Println(p.input.Comments)
 			continue
 		}
 
@@ -89,6 +87,14 @@ func (p *Parser) Parse(filePath string) (*model.Input, error) {
 			return nil, fmt.Errorf("parsing room: %w", err)
 		}
 		p.input.Rooms = append(p.input.Rooms, *room)
+	}
+
+	if !p.startSeen {
+		return nil, errors.New("start room not found")
+	}
+
+	if !p.endSeen {
+		return nil, errors.New("end room not found")
 	}
 
 	return &p.input, nil
@@ -184,6 +190,10 @@ func parseRoom(line string) (*model.Room, error) {
 	y, err := strconv.Atoi(roomParts[2])
 	if err != nil {
 		return nil, fmt.Errorf("y atoi conversion: %w", err)
+	}
+
+	if strings.HasPrefix(roomParts[0], "#") || strings.HasPrefix(roomParts[0], "L") {
+		return nil, errors.New("rooms cannot be started with # or L")
 	}
 
 	return &model.Room{

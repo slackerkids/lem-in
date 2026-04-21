@@ -18,11 +18,9 @@ func Run(args []string) error {
 		return fmt.Errorf("parsing input: %w", err)
 	}
 
-	fmt.Println(input)
-
-	// if err := validation.Input(input); err != nil {
-	// 	return fmt.Errorf("input validation: %w", err)
-	// }
+	if err := validation.Input(input); err != nil {
+		return fmt.Errorf("input validation: %w", err)
+	}
 
 	// rightPathsInput, err := pathfinding.FindRightPaths(input)
 	// if err != nil {
