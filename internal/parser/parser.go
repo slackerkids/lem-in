@@ -21,6 +21,7 @@ type Parser struct {
 	sc        *bufio.Scanner
 	startSeen bool
 	endSeen   bool
+	linkSet   map[string]struct{}
 }
 
 func NewParser() *Parser {
@@ -31,6 +32,7 @@ func NewParser() *Parser {
 			Links:    make(map[string][]string),
 		},
 		startSeen: false,
+		linkSet:   make(map[string]struct{}),
 	}
 }
 
@@ -163,6 +165,19 @@ func (p *Parser) handleLink(line string) error {
 	if len(parts) != linkPartsLen {
 		return errors.New("link malformed")
 	}
+
+	var key string
+	if parts[0] < parts[1] {
+		key = parts[0] + "-" + parts[1]
+	} else {
+		key = parts[1] + "-" + parts[0]
+	}
+
+	if _, ok := p.linkSet[key]; ok {
+		return fmt.Errorf("duplicated link: %s", key)
+	}
+	p.linkSet[key] = struct{}{}
+
 
 	if parts[0] == parts[1] {
 		return errors.New("self link not allowed")
