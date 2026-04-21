@@ -52,6 +52,10 @@ func (p *Parser) Parse(filePath string) (*model.Input, error) {
 	for p.sc.Scan() {
 		line := p.sc.Text()
 
+		if line == "" {
+			return nil, errors.New("line cannot be empty")
+		}
+
 		if line == "##start" {
 			if err := p.handleStart(); err != nil {
 				return nil, fmt.Errorf("handling start room: %w", err)
@@ -67,7 +71,9 @@ func (p *Parser) Parse(filePath string) (*model.Input, error) {
 		}
 
 		if strings.HasPrefix(line, "#") {
+			fmt.Println(line)
 			p.input.Comments = append(p.input.Comments, line)
+			fmt.Println(p.input.Comments)
 			continue
 		}
 
