@@ -2,9 +2,11 @@ package app
 
 import (
 	"fmt"
+	"os"
 
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/parser"
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/service/pathfinding"
+	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/service/solver"
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/validation"
 )
 
@@ -23,18 +25,32 @@ func Run(args []string) error {
 		return fmt.Errorf("input validation: %w", err)
 	}
 
-	rightPathsInput, err := pathfinding.FindRightPaths(input)
+	rightPaths, err := pathfinding.FindRightPaths(input)
 	if err != nil {
 		return fmt.Errorf("finding right paths: %w", err)
 	}
 
-	fmt.Println(rightPathsInput)
+	result, err := solver.Solve(rightPaths, input.Ants)
+	if err != nil {
+		return fmt.Errorf("solve function: %w", err)
+	}
 
-	// result, err := solver.Solve(rightPathsInput)
-	// if err != nil {
-	// 	return fmt.Errorf("solve function: %w", err)
-	// }
+	if err := printResult(args[0], result); err != nil {
+		return fmt.Errorf("reading file: %w", err)
+	}
 
-	// fmt.Println(result)
+	return nil
+}
+
+func printResult(args string, result string) error {
+	fileContent, err := os.ReadFile(args)
+	if err != nil {
+		return err
+	}
+
+	fmt.Println(string(fileContent))
+	fmt.Println()
+	fmt.Print(result)
+
 	return nil
 }

@@ -178,7 +178,6 @@ func (p *Parser) handleLink(line string) error {
 	}
 	p.linkSet[key] = struct{}{}
 
-
 	if parts[0] == parts[1] {
 		return errors.New("self link not allowed")
 	}
