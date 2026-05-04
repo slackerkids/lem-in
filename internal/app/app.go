@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"os"
 
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/parser"
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/service/pathfinding"
@@ -34,6 +35,22 @@ func Run(args []string) error {
 		return fmt.Errorf("solve function: %w", err)
 	}
 
-	fmt.Println(result)
+	if err := printResult(args[0], result); err != nil {
+		return fmt.Errorf("reading file: %w", err)
+	}
+
+	return nil
+}
+
+func printResult(args string, result string) error {
+	fileContent, err := os.ReadFile(args)
+	if err != nil {
+		return err
+	}
+
+	fmt.Println(string(fileContent))
+	fmt.Println()
+	fmt.Print(result)
+
 	return nil
 }

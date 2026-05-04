@@ -40,6 +40,7 @@ func Solve(input [][]string, ants int) (string, error) {
 			break
 		}
 
+		first := true
 		for i := range allAnts {
 			if turn < allAnts[i].delay {
 				continue
@@ -49,8 +50,12 @@ func Solve(input [][]string, ants int) (string, error) {
 				continue
 			}
 
+			if !first {
+				sb.WriteRune(' ')
+			}
+
 			fmt.Fprintf(&sb, "L%d-%s", allAnts[i].id, allAnts[i].path[allAnts[i].position])
-			sb.WriteRune(' ')
+			first = false
 			allAnts[i].position++
 
 			if allAnts[i].position >= len(allAnts[i].path) {
