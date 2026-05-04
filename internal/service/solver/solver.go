@@ -45,7 +45,7 @@ func Solve(input [][]string, ants int) (string, error) {
 				continue
 			}
 
-			if allAnts[i].position >= len(allAnts[i].path)-1 {
+			if allAnts[i].position >= len(allAnts[i].path) {
 				continue
 			}
 
@@ -53,7 +53,7 @@ func Solve(input [][]string, ants int) (string, error) {
 			sb.WriteRune(' ')
 			allAnts[i].position++
 
-			if allAnts[i].position == len(allAnts[i].path)-1 {
+			if allAnts[i].position >= len(allAnts[i].path) {
 				done++
 			}
 		}
