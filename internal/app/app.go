@@ -5,6 +5,7 @@ import (
 
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/parser"
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/service/pathfinding"
+	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/service/solver"
 	"01.tomorrow-school.ai/git/bsagidan/lem-in.git/internal/validation"
 )
 
@@ -23,18 +24,16 @@ func Run(args []string) error {
 		return fmt.Errorf("input validation: %w", err)
 	}
 
-	rightPathsInput, err := pathfinding.FindRightPaths(input)
+	rightPaths, err := pathfinding.FindRightPaths(input)
 	if err != nil {
 		return fmt.Errorf("finding right paths: %w", err)
 	}
 
-	fmt.Println(rightPathsInput)
+	result, err := solver.Solve(rightPaths, input.Ants)
+	if err != nil {
+		return fmt.Errorf("solve function: %w", err)
+	}
 
-	// result, err := solver.Solve(rightPathsInput)
-	// if err != nil {
-	// 	return fmt.Errorf("solve function: %w", err)
-	// }
-
-	// fmt.Println(result)
+	fmt.Println(result)
 	return nil
 }
